@@ -32,20 +32,17 @@
 import { useGameStore } from "@/store";
 import { computed, ref } from "vue";
 
-// 1. Явное объявление реактивных переменных
 const minRating = ref(5);
 
-// 2. Получаем хранилище
 const gameStore = useGameStore();
 
-// 3. Вычисляемое свойство с проверкой
 const filteredGames = computed(() => {
   return gameStore.games?.filter(game => game.rating >= minRating.value) || [];
 });
 </script>
 
 <style scoped>
-/* Стили остаются без изменений */
+
 .filter-controls {
   margin-bottom: 20px;
   padding: 10px;

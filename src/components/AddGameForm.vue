@@ -23,7 +23,7 @@ const handleSubmit = () => {
     platform: platform.value,
     rating: rating.value,
   });
-  // Сброс полей
+
   title.value = "";
   platform.value = "";
   rating.value = 5;

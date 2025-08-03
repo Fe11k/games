@@ -12,12 +12,10 @@ import { ref, onMounted, watch } from 'vue';
 
 const isDark = ref(false);
 
-// Функция переключения темы
 const toggleTheme = () => {
   isDark.value = !isDark.value;
 };
 
-// Следим за изменениями темы и применяем класс
 watch(isDark, (newVal) => {
   if (newVal) {
     document.documentElement.classList.add('dark');
@@ -28,7 +26,6 @@ watch(isDark, (newVal) => {
   }
 }, { immediate: true });
 
-// При загрузке проверяем сохранённую тему
 onMounted(() => {
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme === 'dark') {
@@ -38,7 +35,6 @@ onMounted(() => {
 </script>
 
 <style>
-/* Базовые стили для светлой темы */
 :root {
   --bg-primary: #ffffff;
   --bg-secondary: #f0f0f0;
@@ -46,7 +42,6 @@ onMounted(() => {
   --border-color: #dddddd;
 }
 
-/* Стили для тёмной темы */
 .dark {
   --bg-primary: #1a1a1a;
   --bg-secondary: #2d2d2d;
